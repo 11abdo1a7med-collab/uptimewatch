@@ -1,0 +1,14 @@
+services:
+  uptimewatch:
+    build: .
+    container_name: uptimewatch
+    restart: "no"
+    volumes:
+      - uptimewatch-data:/app/results
+    environment:
+      TIMEOUT: ${TIMEOUT:-5}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+
+volumes:
+  uptimewatch-data:
+    external: true
