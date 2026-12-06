@@ -106,5 +106,41 @@
         "status_code": "N/A",
         "response_time_ms": 5.28,
         "error": "HTTPSConnectionPool(host='uptimewatch-.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='uptimewatch-.invalid', port=443): Failed to resolve 'uptimewatch-.invalid' ([Errno -2] Name or service not known)\"))"
+    },
+    {
+        "checked_at": "2026-12-06T23:45:59.592151+00:00",
+        "url": "https://www.google.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 55.98
+    },
+    {
+        "checked_at": "2026-12-06T23:45:59.592151+00:00",
+        "url": "https://www.github.com",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 32.3
+    },
+    {
+        "checked_at": "2026-12-06T23:45:59.592151+00:00",
+        "url": "https://www.python.org",
+        "status": "UP",
+        "status_code": 200,
+        "response_time_ms": 113.25
+    },
+    {
+        "checked_at": "2026-12-06T23:45:59.592151+00:00",
+        "url": "https://www.wikipedia.org",
+        "status": "DOWN",
+        "status_code": 403,
+        "response_time_ms": 12.51
+    },
+    {
+        "checked_at": "2026-12-06T23:45:59.592151+00:00",
+        "url": "https://uptimewatch-.invalid",
+        "status": "DOWN",
+        "status_code": "N/A",
+        "response_time_ms": 2.16,
+        "error": "HTTPSConnectionPool(host='uptimewatch-.invalid', port=443): Max retries exceeded with url: / (Caused by NameResolutionError(\"HTTPSConnection(host='uptimewatch-.invalid', port=443): Failed to resolve 'uptimewatch-.invalid' ([Errno -2] Name or service not known)\"))"
     }
 ]
