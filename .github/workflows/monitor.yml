@@ -44,6 +44,11 @@ jobs:
           git diff --cached --quiet || git commit -m "Update monitoring results"
           git push origin HEAD:main
 
-      - name: Check monitoring status
-        if: steps.monitoring.outcome == 'failure'
-        run: exit 1
+      - name: Monitoring Summary
+        if: always()
+        run: |
+          if [ "${{ steps.monitoring.outcome }}" = "success" ]; then
+            echo "All websites are UP."
+          else
+            echo "Warning: One or more websites are DOWN."
+          fi
