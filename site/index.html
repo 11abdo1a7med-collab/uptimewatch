@@ -1,0 +1,161 @@
+
+    <!DOCTYPE html>
+    <html lang="en">
+
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+              content="width=device-width, initial-scale=1.0">
+
+        <title>UptimeWatch Status Page</title>
+
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                background: #f4f6f9;
+                margin: 0;
+                padding: 40px 20px;
+                color: #222;
+            }
+
+            .container {
+                max-width: 1000px;
+                margin: auto;
+            }
+
+            h1 {
+                text-align: center;
+                color: #172554;
+            }
+
+            .summary {
+                display: flex;
+                gap: 15px;
+                margin: 30px 0;
+            }
+
+            .card {
+                background: white;
+                padding: 20px;
+                flex: 1;
+                text-align: center;
+                border-radius: 10px;
+            }
+
+            .badge {
+                padding: 6px 12px;
+                border-radius: 20px;
+                color: white;
+                font-weight: bold;
+            }
+
+            .up {
+                background: #16a34a;
+            }
+
+            .down {
+                background: #dc2626;
+            }
+
+            table {
+                width: 100%;
+                background: white;
+                border-collapse: collapse;
+                border-radius: 10px;
+                overflow: hidden;
+            }
+
+            th, td {
+                padding: 15px;
+                text-align: left;
+                border-bottom: 1px solid #eee;
+            }
+
+            th {
+                background: #172554;
+                color: white;
+            }
+
+            a {
+                color: #2563eb;
+                text-decoration: none;
+            }
+
+            footer {
+                text-align: center;
+                margin-top: 30px;
+                color: #777;
+            }
+
+            @media (max-width: 650px) {
+                .summary {
+                    flex-direction: column;
+                }
+
+                table {
+                    font-size: 12px;
+                }
+
+                th, td {
+                    padding: 8px;
+                }
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <div class="container">
+
+            <h1>UptimeWatch 🚀</h1>
+
+            <p style="text-align:center">
+                Website Monitoring & Status Dashboard
+            </p>
+
+            <div class="summary">
+
+                <div class="card">
+                    <h2>0</h2>
+                    Total Websites
+                </div>
+
+                <div class="card">
+                    <h2 style="color:green">0</h2>
+                    Operational
+                </div>
+
+                <div class="card">
+                    <h2 style="color:red">0</h2>
+                    Down
+                </div>
+
+            </div>
+
+            <h2>Website Status</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Website</th>
+                        <th>Status</th>
+                        <th>Uptime (24h)</th>
+                        <th>Last Check</th>
+                        <th>Checks</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    
+                </tbody>
+            </table>
+
+            <footer>
+                Generated automatically by UptimeWatch
+            </footer>
+
+        </div>
+
+    </body>
+    </html>
+    
