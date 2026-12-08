@@ -1,103 +1,177 @@
 # UptimeWatch 🚀
+### Website Uptime Monitoring & Status Dashboard
 
-A Python-based website uptime monitoring tool built as part of the SkillMe DevOps internship task.
+UptimeWatch is a Python-based website monitoring tool that checks website availability, measures response times, stores monitoring history, and automates checks using GitHub Actions.
 
-UptimeWatch checks website availability, measures response times, records monitoring history, and automates monitoring through GitHub Actions.
+The project was developed as part of the **SkillMe DevOps Internship**, applying practical DevOps concepts such as containerization, automated testing, CI/CD, scheduled monitoring, and status-page deployment.
 
-## Features
+## 🌐 Live Status Page
 
+**[View UptimeWatch Status Dashboard](https://11abdo1a7med-collab.github.io/uptimewatch/)**
+
+The dashboard displays:
+- Total monitored websites.
+- Currently operational websites.
+- Websites that are down.
+- Uptime percentage over the last 24 hours.
+- Last check timestamp.
+- Number of checks recorded during the last 24 hours.
+
+## ✨ Features
+
+### Website Monitoring
 - Reads website URLs from `sites.txt`.
-- Reports website status (`UP` or `DOWN`).
-- Tracks HTTP status codes and response times.
+- Checks each website using HTTP requests.
+- Reports website status as `UP` or `DOWN`.
+- Records HTTP status codes.
+- Measures response time in milliseconds.
+- Treats HTTP status codes `400` and above as `DOWN`.
 - Handles connection errors and request timeouts.
+- Continues checking the remaining websites if one check fails.
+
+### Monitoring History
 - Saves monitoring results in JSON format.
-- Maintains persistent monitoring history.
-- Configurable request timeout and logging level through environment variables.
-- Dockerized application using Docker.
+- Stores timestamps, website status, HTTP status codes, and response times.
+- Maintains historical monitoring records in `results/history.json`.
+
+### Docker
+- Dockerfile for building the application image.
 - Docker Compose support.
-- Automated unit testing with Pytest.
-- CI pipeline using GitHub Actions.
-- Scheduled monitoring every 30 minutes.
-- Automatically commits monitoring results to the GitHub repository.
+- Persistent Docker volume for monitoring history.
+- Configurable timeout and logging level through environment variables.
 
-## Tech Stack
+### Automated Testing & CI/CD
+- Unit tests using Pytest.
+- GitHub Actions CI workflow.
+- Automated tests on pushes and pull requests targeting `main`.
 
-- Python 3.12
-- Requests
-- Pytest
-- Docker
-- Docker Compose
-- Git & GitHub
-- GitHub Actions
-- Linux
+### Scheduled Monitoring
+- GitHub Actions runs monitoring every 30 minutes.
+- Supports manual execution through `workflow_dispatch`.
+- Automatically commits updated monitoring history to the repository.
 
-## Project Architecture
+### Status Dashboard
+- Generates an HTML status page using Python.
+- Displays website availability and uptime statistics.
+- Uses visual indicators for `UP` and `DOWN` statuses.
+- Deploys the generated page using GitHub Pages.
+
+## 🛠️ Tech Stack
+
+| Technology | Purpose |
+|---|---|
+| Python 3.12 | Monitoring application |
+| Requests | HTTP requests and website checks |
+| Pytest | Unit testing |
+| Docker | Application containerization |
+| Docker Compose | Container management |
+| Git & GitHub | Version control and source code management |
+| GitHub Actions | CI and scheduled monitoring |
+| GitHub Pages | Status dashboard hosting |
+| HTML & CSS | Dashboard interface |
+| Linux | Development environment |
+
+## 🏗️ Project Architecture
 
 ```text
-                    UptimeWatch
-                         |
-                         v
-                    sites.txt
-                         |
-                         v
-                    check.py
-                         |
-             +-----------+-----------+
-             |                       |
-             v                       v
-       Website Checks          HTTP Response
-             |                       |
-             +-----------+-----------+
-                         |
-                         v
-                  Monitoring Results
-                         |
-                         v
-                  results/history.json
-                         |
-                         v
-                    GitHub Repo
+                    ┌──────────────────┐
+                    │     sites.txt    │
+                    │  Website URLs    │
+                    └────────┬─────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │     check.py     │
+                    │ Python Monitor   │
+                    └────────┬─────────┘
+                             │
+                  ┌──────────┴──────────┐
+                  │                     │
+                  ▼                     ▼
+          ┌──────────────┐     ┌─────────────────┐
+          │ HTTP Checks  │     │ Error Handling  │
+          │ UP / DOWN    │     │ Timeouts        │
+          └──────┬───────┘     └────────┬────────┘
+                 │                      │
+                 └──────────┬───────────┘
+                            │
+                            ▼
+                  ┌──────────────────┐
+                  │ Monitoring Data  │
+                  └────────┬─────────┘
+                           │
+                           ▼
+                  ┌──────────────────┐
+                  │ history.json     │
+                  │ Monitoring Logs  │
+                  └────────┬─────────┘
+                           │
+              ┌────────────┴────────────┐
+              │                         │
+              ▼                         ▼
+     ┌─────────────────┐       ┌─────────────────┐
+     │ GitHub Actions  │       │  build_page.py  │
+     │ Scheduled Check │       │ HTML Generator  │
+     └────────┬────────┘       └────────┬────────┘
+              │                         │
+              ▼                         ▼
+     ┌─────────────────┐       ┌─────────────────┐
+     │ GitHub Repo     │       │   site/         │
+     │ Updated History │       │   index.html    │
+     └─────────────────┘       └────────┬────────┘
+                                        │
+                                        ▼
+                               ┌─────────────────┐
+                               │  GitHub Pages   │
+                               │  Status Page    │
+                               └─────────────────┘
 ```
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
-uptime-watch/
-│
-├── check.py
-├── sites.txt
-├── requirements.txt
-├── Dockerfile
-├── docker-compose.yml
-├── .dockerignore
-├── .gitignore
-│
-├── results/
-│   └── history.json
-│
-├── tests/
-│   └── test_check.py
-│
-├── screenshots/
+uptimewatch/
 │
 ├── .github/
 │   └── workflows/
 │       ├── ci.yml
-│       └── monitor.yml
+│       ├── monitor.yml
+│       └── pages.yml
 │
+├── results/
+│   └── history.json
+│
+├── screenshots/
+│
+├── site/
+│   └── index.html
+│
+├── tests/
+│   └── test_check.py
+│
+├── .dockerignore
+├── .gitignore
+├── Dockerfile
+├── docker-compose.yml
+├── requirements.txt
+├── sites.txt
+├── check.py
+├── build_page.py
 └── README.md
 ```
 
-## Requirements
+## ⚙️ Requirements
+
+Before running the project, make sure you have:
 
 - Python 3.12+
 - Docker
 - Docker Compose
 - Git
 
-## Installation
+## 🚀 Installation & Setup
 
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
 git clone https://github.com/11abdo1a7med-collab/uptimewatch.git
@@ -105,7 +179,7 @@ git clone https://github.com/11abdo1a7med-collab/uptimewatch.git
 cd uptimewatch
 ```
 
-Create and activate a virtual environment:
+### 2. Create a Virtual Environment
 
 ```bash
 python3 -m venv .venv
@@ -113,15 +187,15 @@ python3 -m venv .venv
 source .venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-## Configuration
+### 4. Configure Websites
 
-Edit `sites.txt` and add one website URL per line.
+Edit `sites.txt` and add one URL per line.
 
 Example:
 
@@ -133,44 +207,68 @@ https://www.python.org
 
 Blank lines and lines starting with `#` are ignored.
 
-### Environment Variables
+## ▶️ Running the Application
 
-| Variable | Default | Description |
-|---|---|---|
-| TIMEOUT | 5 | HTTP request timeout in seconds |
-| LOG_LEVEL | INFO | Logging level |
-
-## Run Locally
+Run the monitoring script:
 
 ```bash
 python check.py
 ```
 
-UptimeWatch checks all configured websites, displays their status, and saves the results to:
+The application will:
+1. Load URLs from `sites.txt`.
+2. Check website availability.
+3. Display status, HTTP code, and response time.
+4. Save the results to `results/history.json`.
 
-```text
-results/history.json
-```
+## 🐳 Running with Docker
 
-## Docker
-
-Build the Docker image:
+### Build the Docker Image
 
 ```bash
 docker build -t uptimewatch .
 ```
 
-Run the container:
+### Create the Persistent Volume
+
+The Docker Compose configuration uses an external volume.
+
+Create it before the first run:
+
+```bash
+docker volume create uptimewatch-data
+```
+
+### Run the Application
 
 ```bash
 docker compose run --rm uptimewatch
 ```
 
-Docker Compose uses a persistent volume to preserve monitoring history.
+The persistent volume stores monitoring history at:
 
-## Testing
+```text
+/app/results
+```
 
-Unit tests are implemented using Pytest.
+## 🔧 Configuration
+
+UptimeWatch supports the following environment variables:
+
+| Variable | Default | Description |
+|---|---|---|
+| `TIMEOUT` | `5` | HTTP request timeout in seconds |
+| `LOG_LEVEL` | `INFO` | Application logging level |
+
+You can override the defaults when running Docker Compose:
+
+```bash
+TIMEOUT=10 LOG_LEVEL=DEBUG docker compose run --rm uptimewatch
+```
+
+## 🧪 Testing
+
+The project uses Pytest for automated unit testing.
 
 Run the tests:
 
@@ -178,79 +276,108 @@ Run the tests:
 python -m pytest -v
 ```
 
-The tests cover:
-
+The tests cover monitoring functionality, including:
 - Loading website URLs.
 - Successful HTTP responses.
 - Failed HTTP responses.
 - Connection errors.
 
-## CI Pipeline
+## 🔄 GitHub Actions Workflows
 
-GitHub Actions automatically runs the unit tests when:
+### 1. Continuous Integration — `ci.yml`
 
-- Code is pushed to the `main` branch.
-- A Pull Request targets the `main` branch.
+Triggered by:
+- Pushes to the `main` branch.
+- Pull requests targeting the `main` branch.
 
-The CI workflow performs:
+Pipeline steps:
+1. Checkout repository.
+2. Set up Python 3.12.
+3. Install dependencies.
+4. Run automated tests using Pytest.
 
-1. Repository checkout.
-2. Python environment setup.
-3. Dependency installation.
-4. Automated unit testing.
+### 2. Scheduled Monitoring — `monitor.yml`
 
-## Scheduled Monitoring
+Runs automatically every 30 minutes.
 
-UptimeWatch uses GitHub Actions to run automated monitoring every 30 minutes.
+Pipeline steps:
+1. Checkout the repository.
+2. Set up Python.
+3. Install dependencies.
+4. Run `check.py`.
+5. Save updated monitoring history.
+6. Commit and push changes to the repository.
 
-The scheduled workflow:
+The workflow also supports manual execution through GitHub Actions.
 
-1. Checks out the latest repository version.
-2. Sets up Python.
-3. Installs dependencies.
-4. Runs the monitoring application.
-5. Saves monitoring results.
-6. Commits and pushes updated history to the repository.
+### 3. Status Page Deployment — `pages.yml`
 
-The workflow can also be triggered manually using `workflow_dispatch`.
+Deploys the status dashboard using GitHub Pages.
 
-## Exit Codes
+Pipeline steps:
+1. Checkout repository.
+2. Set up Python.
+3. Run `build_page.py`.
+4. Upload the generated `site/` directory.
+5. Deploy the website to GitHub Pages.
 
-| Exit Code | Description |
-|---|---|
-| 0 | All websites are UP. |
-| 1 | At least one website is DOWN, or an execution error occurred. |
+The workflow runs on pushes to `main` and can also be triggered manually.
 
-Check the exit code on Linux:
+**Note:** The scheduled monitoring workflow pushes history using `GITHUB_TOKEN`. GitHub does not automatically trigger another workflow from that token-based push. Therefore, the Pages workflow may need to be triggered separately for the dashboard to reflect the latest scheduled results.
 
-```bash
-python check.py
-echo $?
-```
-
-## Example Output
+## 📊 Example Output
 
 ```text
 WEBSITE                 | STATUS | HTTP | RESPONSE TIME
 ------------------------+--------+------+--------------
 https://www.google.com  | UP     | 200  | 120.00 ms
+https://github.com      | UP     | 200  | 150.00 ms
 https://example.invalid | DOWN   | N/A  | 10.00 ms
 
-Summary: 1 UP, 1 DOWN
+Summary: 2 UP, 1 DOWN
 ```
 
-*The actual status codes and response times depend on network conditions and website availability.*
+Actual status codes and response times depend on network conditions and website availability.
 
-## Screenshots
+## 📈 Uptime Calculation
 
-Screenshots demonstrating application output and GitHub Actions execution are available in the `screenshots/` directory.
+The status dashboard calculates uptime for each website using monitoring records from the last 24 hours.
 
-## GitHub Repository
+```text
+Uptime (%) = (Successful Checks / Total Checks) × 100
+```
 
-[UptimeWatch - GitHub](https://github.com/11abdo1a7med-collab/uptimewatch)
+A check is considered successful when the website status is `UP`.
 
-## Project Status
+## 🚦 Exit Codes
 
-- [x] Week 1: Python Uptime Checker.
-- [x] Week 2: Docker & Docker Compose.
-- [x] Week 3: Pytest, GitHub Actions CI & Scheduled Monitoring.
+| Exit Code | Description |
+|---|---|
+| `0` | All monitored websites are UP. |
+| `1` | At least one website is DOWN, or an execution error occurred. |
+
+To check the exit code:
+
+```bash
+python check.py
+
+echo $?
+```
+
+
+## 🎯 Project Progress
+
+- [x] Week 1 — Python Website Uptime Checker.
+- [x] Week 2 — Docker & Docker Compose.
+- [x] Week 3 — Pytest, GitHub Actions CI & Scheduled Monitoring.
+- [x] Status Dashboard — HTML Status Page & GitHub Pages Deployment.
+- [ ] Discord Notifications — Status-change alerts.
+
+## 🔗 Project Links
+
+- **GitHub Repository:** [UptimeWatch](https://github.com/11abdo1a7med-collab/uptimewatch)
+- **Live Status Dashboard:** [UptimeWatch Status Page](https://11abdo1a7med-collab.github.io/uptimewatch/)
+
+---
+
+**Developed as part of the SkillMe DevOps Internship.**
