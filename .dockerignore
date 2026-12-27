@@ -26,3 +26,6 @@ htmlcov/
 
 # Local monitoring history
 results/
+
+
+monitoring/.env
